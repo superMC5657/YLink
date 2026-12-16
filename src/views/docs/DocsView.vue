@@ -48,7 +48,6 @@ watch(
     <div class="mb-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
       <h1 class="text-20 font-600 text-[var(--c-text)]">{{ t('docs.title') }}</h1>
       <div class="flex w-full items-center gap-2 md:w-auto">
-        <!-- 搜索 -->
         <div class="relative min-w-0 flex-1 md:max-w-72">
           <span class="absolute top-1/2 left-3 -translate-y-1/2 text-[var(--c-text-sub)]">
             <AppIcon name="search" :size="16" />

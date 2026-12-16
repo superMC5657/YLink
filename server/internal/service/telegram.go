@@ -67,8 +67,7 @@ func (s *TelegramService) doSend(ctx context.Context, botToken string, chatID in
 	return s.send(ctx, botToken, chatID, text)
 }
 
-// settings telegram 配置唯一读取口：经 SettingService 60s 缓存
-// （收敛前直读 DB，每条 webhook/绑定/通知都打一次库）。
+// settings telegram 配置唯一读取口：经 SettingService 60s 缓存。
 func (s *TelegramService) settings(ctx context.Context) telegramSettings {
 	var st telegramSettings
 	_ = s.set.GetJSON(ctx, "telegram", &st)

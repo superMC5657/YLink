@@ -11,7 +11,7 @@ type Clash struct{}
 
 func (Clash) Format() string { return "clash" }
 
-// Build 渲染内置 Clash 模板（深模块缝线：经由 RenderBuiltin，输出与原硬编码一致）。
+// Build 渲染内置 Clash 模板。
 func (Clash) Build(u *User, nodes []Node) ([]byte, error) {
 	return RenderBuiltin("clash", u, nodes)
 }

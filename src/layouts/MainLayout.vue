@@ -31,7 +31,7 @@ const { checkExpire, checkTickets } = useLocalNotifications()
 const drawerVisible = ref(false)
 const mainEl = ref<HTMLElement | null>(null)
 
-// 本地通知轮询(desktop-tauri.md §4):工单已回复每 60s 检查一次
+// 本地通知轮询(desktop-tauri.md §4):工单已回复每 60s 检查一次(桌面端;Web 端内部自动降级)
 let notifyTimer: ReturnType<typeof setInterval> | null = null
 
 // 移动端下拉刷新（pages.md §6.3）：与窗口聚焦刷新一致，静默刷新仪表板数据
@@ -40,7 +40,6 @@ const { pulling, refreshing, distance, threshold } = usePullToRefresh(mainEl, ()
 )
 
 onMounted(() => {
-  // 进入主布局:拉取站点配置与用户数据
   void config.fetchConfig()
   void user.refreshDashboard().then(() => void checkExpire())
   void checkTickets()
@@ -52,7 +51,6 @@ onMounted(() => {
   // 窗口聚焦静默刷新(focus 与 visibilitychange 共用同一处理:聚焦时可能仍是 visible,双事件去重靠 visibility 判断)
   window.addEventListener('focus', onWindowActive)
   window.addEventListener('visibilitychange', onWindowActive)
-  // 工单已回复本地通知:60s 轮询(桌面端;Web 端内部自动降级)
   notifyTimer = setInterval(() => void checkTickets(), 60_000)
 })
 
@@ -72,7 +70,6 @@ function onWindowActive() {
   void checkTickets()
 }
 
-// 路由切换关闭抽屉
 watch(
   () => route.path,
   () => {
@@ -83,7 +80,6 @@ watch(
 
 <template>
   <div class="flex h-screen w-full overflow-hidden">
-    <!-- 桌面/平板:侧边栏 -->
     <AppSidebar v-if="!isMobile" class="hidden md:flex" />
 
     <div class="flex min-w-0 flex-1 flex-col">
@@ -129,11 +125,9 @@ watch(
       </main>
     </div>
 
-    <!-- 移动端:底部标签栏 + 抽屉 -->
     <MobileTabBar v-if="isMobile" />
     <DrawerMenu v-model:show="drawerVisible" />
 
-    <!-- 客服浮球 -->
     <CustomerServiceFab />
   </div>
 </template>

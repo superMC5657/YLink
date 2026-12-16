@@ -12,9 +12,9 @@ const AdminLayout = () => import('@/layouts/AdminLayout.vue')
 
 declare module 'vue-router' {
   interface RouteMeta {
-    /** 游客页面:已登录访问重定向 /dashboard */
+    /** 游客页面:已登录访问按角色重定向 */
     guest?: boolean
-    /** 管理端页面:非管理员访问重定向 /dashboard */
+    /** 管理端页面:非管理员访问进 403 页(/portal 回仪表板) */
     admin?: boolean
     /** 页面标题(i18n key) */
     title?: string

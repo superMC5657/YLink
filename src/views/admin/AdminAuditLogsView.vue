@@ -15,7 +15,7 @@ import { formatTime, localDateKey } from '@/utils/format'
 
 const { t, te } = useI18n()
 const actions = ref<string[]>([])
-// 列表骨架归 useAdminList(C3 收敛);actions 聚合经 onResponse 旁路,模板不动
+// actions 聚合经 onResponse 旁路
 const {
   loading,
   list,
@@ -62,13 +62,11 @@ function targetLabel(log: AdminAuditLogItem): string {
   return `${kind} ${log.target_display || `#${raw}`}`
 }
 
-// 筛选条件
 const adminIdFilter = ref<number | null>(null)
 const actionFilter = ref<string | null>(null)
 const targetFilter = ref('')
 const rangeFilter = ref<[number, number] | null>(null)
 
-// 详情弹窗
 const detailModal = ref(false)
 const detailItem = ref<AdminAuditLogItem | null>(null)
 
@@ -114,7 +112,6 @@ onMounted(() => void applyFilters(currentFilters()))
       </template>
     </PageHeader>
 
-    <!-- 筛选栏 -->
     <div class="card-base mb-4 flex flex-wrap items-center gap-2 p-3">
       <n-input-number
         v-model:value="adminIdFilter"
@@ -212,7 +209,6 @@ onMounted(() => void applyFilters(currentFilters()))
       </div>
     </div>
 
-    <!-- 变更明细弹窗 -->
     <n-modal
       v-model:show="detailModal"
       preset="card"

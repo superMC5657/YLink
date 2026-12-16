@@ -52,7 +52,6 @@ export const useConfigStore = defineStore('config', {
     /**
      * SWR:缓存命中且未过 TTL → 直接用;缓存存在但过期 → 立即返回旧值并后台再验证,
      * 避免首屏等待;无缓存/force → 同步等待拉取。
-     * TTL 60s:站点配置含运营可调项(代理政策/注册开关/支付方式),与后端 Redis 60s 缓存对齐。
      */
     async fetchConfig(force = false) {
       const cached = getItem<ConfigCache>('configCache')
@@ -62,7 +61,6 @@ export const useConfigStore = defineStore('config', {
         cached.version === CACHE_VERSION &&
         Date.now() - cached.loadedAt < CACHE_TTL
       if (cached?.config && cached.version === CACHE_VERSION) {
-        // 有缓存:先落地展示(即使已过期)
         this.config = cached.config
         this.loadedAt = cached.loadedAt
       }

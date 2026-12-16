@@ -35,7 +35,6 @@ async function load() {
     page_size: pageSize,
     status: statusFilter.value,
   })
-  // 存在待支付订单时开启轮询
   if (orderStore.list.some((o) => o.status === 0)) {
     orderStore.startPolling(() => void orderStore.fetch())
   } else {
@@ -89,7 +88,6 @@ onBeforeUnmount(() => orderStore.stopPolling())
   <div>
     <PageHeader :title="t('order.title')">
       <template #actions>
-        <!-- 状态筛选 -->
         <n-select
           :value="statusFilter"
           class="w-32"
@@ -109,7 +107,6 @@ onBeforeUnmount(() => orderStore.stopPolling())
             }
           "
         />
-        <!-- 视图切换 -->
         <div class="flex rounded-[var(--r-control)] border border-[var(--c-border)] p-0.5">
           <button
             class="cursor-pointer rounded-[var(--r-control)] px-3 py-1 text-14 transition-colors"
@@ -174,10 +171,8 @@ onBeforeUnmount(() => orderStore.stopPolling())
       </div>
     </div>
 
-    <!-- 详情弹窗 -->
     <OrderDetailModal v-model:show="modalVisible" :order-no="currentOrderNo" @changed="load" />
 
-    <!-- 去支付收银台 -->
     <PaymentModal v-model:show="showPayment" :order="payOrder" :method="payMethod" @paid="onPaid" />
   </div>
 </template>

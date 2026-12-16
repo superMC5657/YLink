@@ -45,7 +45,6 @@ async function expand(id: number, content: string) {
   if (expandedId.value === id) expandedHtml.value = decorateCouponChips(html)
 }
 
-/** 点击优惠码 chip → 复制 */
 function onContentClick(e: MouseEvent) {
   const el = (e.target as HTMLElement).closest<HTMLElement>('.coupon-code')
   if (!el) return

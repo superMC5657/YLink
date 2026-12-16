@@ -116,7 +116,6 @@ func main() {
 	rng := rand.New(rand.NewSource(time.Now().UnixNano()))
 	tick := time.NewTicker(*interval)
 
-	// 启动先报一次
 	reportOnce(client, *endpoint, *key, counters, rng)
 	for range tick.C {
 		// 周期性若发现无用户，尝试再次同步一次用户

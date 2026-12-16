@@ -324,7 +324,6 @@ onMounted(() => void load())
       </n-spin>
     </div>
 
-    <!-- 新建/编辑弹窗 -->
     <n-modal
       v-model:show="modal"
       preset="card"
@@ -389,7 +388,6 @@ onMounted(() => void load())
       </template>
     </n-modal>
 
-    <!-- F15 排序弹窗 -->
     <SortDialog
       v-model:show="sortModal"
       :items="sortItems"
@@ -401,7 +399,6 @@ onMounted(() => void load())
       @save="saveSort"
     />
 
-    <!-- F15 分类管理弹窗 -->
     <n-modal
       v-model:show="catModal"
       preset="card"
@@ -409,7 +406,6 @@ onMounted(() => void load())
       style="width: 560px"
     >
       <n-spin :show="catLoading">
-        <!-- 新增分类 -->
         <div class="mb-4 flex items-center gap-2">
           <n-select
             v-model:value="catNewLanguage"

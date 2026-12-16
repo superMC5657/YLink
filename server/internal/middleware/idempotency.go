@@ -15,7 +15,7 @@ const idempotencyTTL = 24 * time.Hour
 
 // Idempotency 幂等中间件：POST 请求携带 Idempotency-Key 时，
 // 24h 内同 Key 直接返回首次成功响应（Redis 缓存），防止重复提交。
-// 仅缓存 2xx 响应；业务失败不缓存。
+// 仅缓存 HTTP 2xx 响应，非 2xx 失败响应不缓存。
 func Idempotency(rdb *redis.Client) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		key := c.GetHeader("Idempotency-Key")

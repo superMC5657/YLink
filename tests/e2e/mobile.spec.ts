@@ -16,7 +16,6 @@ test('移动端仪表板渲染 + 底栏导航到购买订阅', async ({ authedPa
   await expect(authedPage).toHaveURL(/#\/plans/)
   await expect(authedPage.getByText('白羊座').first()).toBeVisible()
 
-  // 抽屉菜单
   await authedPage.goto('/#/dashboard')
   // 主题按钮 title 三态:浅色 / 深色 / 跟随系统(默认 system)
   await expect(

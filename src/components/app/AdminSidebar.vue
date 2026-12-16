@@ -41,7 +41,6 @@ function goUserCenter() {
     class="flex h-full shrink-0 flex-col border-r border-r-solid border-[var(--c-card-border)] bg-[var(--c-bg-card)] transition-[width] duration-300"
     :style="{ width }"
   >
-    <!-- Logo 区 -->
     <div
       class="flex h-16 shrink-0 items-center gap-3 px-5"
       :class="collapsed ? 'justify-center px-0' : ''"

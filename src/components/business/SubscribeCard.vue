@@ -30,7 +30,6 @@ const expireBadge = computed(() => {
   return { type: 'success' as const, text: formatExpiry(s.expired_at, false) }
 })
 
-/** 五宫格单元格(与第 n 格模板顺序一致;value 均为现成文案) */
 const cells = computed(() => [
   { label: t('dashboard.transferRemaining'), value: formatBytes(sub.value?.remaining), num: true },
   { label: t('dashboard.speedLimit'), value: formatSpeed(sub.value?.speed_limit), num: true },
@@ -75,7 +74,6 @@ const cells = computed(() => [
       <StatusBadge :type="expireBadge.type">{{ expireBadge.text }}</StatusBadge>
     </div>
 
-    <!-- 用量进度 -->
     <div class="mt-5">
       <div class="mb-1.5 flex items-center justify-between text-14">
         <span class="text-[var(--c-text-sub)]">
@@ -106,7 +104,6 @@ const cells = computed(() => [
       </div>
     </div>
 
-    <!-- 五宫格 -->
     <div class="mt-5 grid grid-cols-5 gap-2">
       <div
         v-for="cell in cells"

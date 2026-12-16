@@ -10,8 +10,7 @@ import (
 )
 
 // ---- 履约域 module：订阅开通/续期与佣金入账（支付后置调用） ----
-// 渠道判定（余额直付 vs 在线渠道）收敛于本 module，
-// 券×周期×渠道的 N×M 分支不再散落于收银台与佣金各处。
+// 渠道判定（余额直付 vs 在线渠道）与履约/佣金规则收敛于本 module。
 
 // isBalanceChannel 渠道判定唯一口：余额直付渠道。
 func (m *orderTradeModule) isBalanceChannel(method string) bool {

@@ -147,7 +147,6 @@ export function useAdminNodes() {
   }
 
   function statusText(status: ServerStatus): string {
-    // 状态元深模块同源,输出与收敛前逐字一致
     return statusLabel('server', status)
   }
 
@@ -428,7 +427,6 @@ export function useAdminNodes() {
   onMounted(() => void reload())
 
   return {
-    // 状态
     loading,
     servers,
     groups,
@@ -450,12 +448,10 @@ export function useAdminNodes() {
     sortModal,
     sortItems,
     sortSaving,
-    // 计算/工具
     statusText,
     statusType,
     groupNameOf,
     allChecked,
-    // 动作
     load,
     reload,
     openNodeCreate,

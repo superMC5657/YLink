@@ -54,7 +54,6 @@ onMounted(() => {
     <h1 class="mb-5 text-20 font-600 text-[var(--c-text)]">{{ t('agent.title') }}</h1>
 
     <div class="flex flex-col gap-5 lg:flex-row">
-      <!-- 左:申请卡 -->
       <div class="w-full shrink-0 lg:w-90">
         <div class="card-base flex flex-col items-center p-8 text-center">
           <span
@@ -121,9 +120,7 @@ onMounted(() => {
         </div>
       </div>
 
-      <!-- 右:条件 / 特权 / 注意事项 -->
       <div class="min-w-0 flex-1 space-y-5">
-        <!-- 加盟条件 -->
         <div class="card-base p-5 md:p-6">
           <h3 class="mb-4 text-16 font-600 text-[var(--c-text)]">{{ t('agent.conditions') }}</h3>
           <div class="space-y-3">
@@ -148,7 +145,6 @@ onMounted(() => {
           </div>
         </div>
 
-        <!-- 代理商特权 -->
         <div class="card-base p-5 md:p-6">
           <h3 class="mb-4 text-16 font-600 text-[var(--c-text)]">{{ t('agent.benefits') }}</h3>
           <div class="grid gap-3 sm:grid-cols-2">
@@ -169,7 +165,6 @@ onMounted(() => {
           </div>
         </div>
 
-        <!-- 注意事项 -->
         <div class="card-base p-5 md:p-6">
           <h3 class="mb-4 text-16 font-600 text-[var(--c-text)]">{{ t('agent.notes') }}</h3>
           <ol class="space-y-2.5">

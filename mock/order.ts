@@ -138,7 +138,7 @@ export default [
     method: 'get',
     response: ({ headers }: { headers: Record<string, string> }) => {
       if (!verifyAccess(headers)) return unauthorized()
-      // 与 /coupons/check 的 discountMap 保持一致（Mock 内存态，契约字段对齐 AdminCouponView 展开）
+      // 与 /coupons/check 的 couponDiscount 保持一致（Mock 内存态）
       // 过滤「每人限用已满」的券（NEW10 种子订单已用满,不再展示）
       return ok({
         list: [

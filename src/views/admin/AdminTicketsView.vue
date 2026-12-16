@@ -25,7 +25,6 @@ const { t } = useI18n()
 const message = useMessage()
 const dialog = useDialog()
 
-// 列表骨架归 useAdminList(C3 收敛);详情/回复/审核语义留视图,模板不动
 const { loading, list, total, page, pageSize, load, onPageChange } = useAdminList<
   AdminTicketItem,
   Record<string, unknown>
@@ -33,7 +32,6 @@ const { loading, list, total, page, pageSize, load, onPageChange } = useAdminLis
   fetch: (q) => apiAdmin.tickets(q),
 })
 
-// 详情弹窗
 const modalVisible = ref(false)
 const detail = ref<AdminTicketDetail | null>(null)
 const detailLoading = ref(false)
@@ -78,8 +76,7 @@ async function openDetail(tk: AdminTicketItem) {
 
 const isClosed = () => detail.value?.status === 2
 
-// 提现单判别（type=1 或附带 withdraw 结构化信息）：关闭按钮隐藏走审核，
-// 判别字段 types 已有，无需加类型
+// 提现单判别（type=1 或附带 withdraw 结构化信息）：关闭按钮隐藏走审核
 const isWithdraw = computed(() => detail.value?.type === 1 || !!detail.value?.withdraw)
 
 async function sendReply() {
@@ -232,7 +229,6 @@ onMounted(() => void load())
       </div>
     </div>
 
-    <!-- 工单详情弹窗(屏幕中央) -->
     <n-modal
       v-model:show="modalVisible"
       preset="card"
@@ -330,7 +326,6 @@ onMounted(() => void load())
         </div>
       </n-spin>
 
-      <!-- 回复区 -->
       <div v-if="detail" class="mt-4 border-t border-[var(--c-border)] pt-4">
         <n-input
           v-model:value="replyText"
@@ -379,7 +374,6 @@ onMounted(() => void load())
       </div>
     </n-modal>
 
-    <!-- 提现审核确认弹窗（F02） -->
     <n-modal
       :show="!!withdrawAction"
       preset="card"

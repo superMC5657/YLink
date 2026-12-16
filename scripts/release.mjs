@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * 自动化发版闭环脚本：
- *   1. 校验当前 main 分支与提交状态（确保工作区干净且所有提交已推送到远端）
+ *   1. 校验当前 main 分支与工作区状态（确保工作区干净，未推送提交自动推送或 dry-run 提示）
  *   2. 读取 package.json 当前版本号，校验目标 Tag 是否已发布
  *   3. 自动检测并等待当前 commit 在 main 上的 CI 门禁 100% 全绿（实时轮询进度）
  *   4. 门禁全绿后，自动创建 Git Tag 并推送到 GitHub，触发部署/打包流水线
@@ -122,21 +122,18 @@ async function main() {
     process.exit(1)
   }
 
-  // 1. 检查分支
   const currentBranch = run('git rev-parse --abbrev-ref HEAD')
   if (currentBranch !== 'main' && currentBranch !== 'master') {
     console.error(`❌ 当前处于分支 [${currentBranch}]，发版必须在 main 分支进行！`)
     process.exit(1)
   }
 
-  // 2. 检查工作区状态（确保所有改动都已提交）
   const status = run('git status --porcelain')
   if (status) {
     console.error('❌ 当前工作区有未提交的改动，请先提交或暂存后再执行发版！\n' + status)
     process.exit(1)
   }
 
-  // 3. 检查是否有尚未推送的 commit
   const unpushed = run('git log @{u}..HEAD --oneline || true')
   if (unpushed) {
     if (isDryRun) {
@@ -147,7 +144,6 @@ async function main() {
     }
   }
 
-  // 4. 校验目标 Tag
   const version = getPkgVersion()
   const tag = `v${version}`
 
@@ -165,7 +161,6 @@ async function main() {
   console.log(`📍 目标 Commit:  ${headSha.slice(0, 8)} (${repo})`)
   console.log(`==================================================\n`)
 
-  // 5. 检索 CI 任务
   console.log(`🔍 正在检索 GitHub Actions CI 任务...`)
   let runId = null
   let runUrl = null
@@ -197,7 +192,6 @@ async function main() {
 
   console.log(`🔗 对应 CI 任务: ${runUrl}`)
 
-  // 6. 轮询 CI 状态
   const pollStart = Date.now()
   let finalConclusion = null
 
@@ -240,7 +234,6 @@ async function main() {
     return
   }
 
-  // 7. 门禁全绿，打 Tag 并推送到 GitHub 触发 Release
   console.log(`\n🏷️ 正在创建本地 Git Tag: ${tag}...`)
   try {
     run(`git tag -a ${tag} -m "Release ${tag}"`)

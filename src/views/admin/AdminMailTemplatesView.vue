@@ -19,13 +19,11 @@ const dialog = useDialog()
 const loading = ref(false)
 const list = ref<AdminMailTemplateItem[]>([])
 
-// 编辑弹窗
 const modal = ref(false)
 const editingName = ref('')
 const saving = ref(false)
 const draft = ref({ subject: '', body: '' })
 
-// 测试发送弹窗
 const testModal = ref(false)
 const testName = ref('')
 const testEmail = ref('')
@@ -179,7 +177,6 @@ onMounted(() => void load())
       </n-spin>
     </div>
 
-    <!-- 编辑弹窗 -->
     <n-modal
       v-model:show="modal"
       preset="card"
@@ -213,7 +210,6 @@ onMounted(() => void load())
       </template>
     </n-modal>
 
-    <!-- 测试发送弹窗 -->
     <n-modal
       v-model:show="testModal"
       preset="card"

@@ -18,9 +18,7 @@ onMounted(() => {
   void user.refreshDashboard()
 })
 
-onBeforeUnmount(() => {
-  // 离开页面无轮询句柄需要清理(窗口聚焦刷新由 MainLayout 处理)
-})
+onBeforeUnmount(() => {})
 </script>
 
 <template>

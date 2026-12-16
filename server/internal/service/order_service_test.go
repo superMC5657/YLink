@@ -380,7 +380,7 @@ func TestCreateOrderCouponPerUserLimit(t *testing.T) {
 	e.mock.ExpectQuery(regexp.QuoteMeta("SELECT * FROM \"plans\"")).WillReturnRows(planRow(p))
 	e.mock.ExpectBegin()
 	e.mock.ExpectQuery(regexp.QuoteMeta("SELECT * FROM \"coupons\"")).WillReturnRows(couponRows)
-	// validateCoupon 内的 CountUsage(非锁定):当前该用户 0 次
+	// trade.validate 内的 CountUsage(非锁定):当前该用户 0 次
 	e.mock.ExpectQuery(regexp.QuoteMeta("SELECT count(*) FROM \"coupon_usages\"")).
 		WillReturnRows(sqlmock.NewRows([]string{"count(*)"}).AddRow(0))
 	// Occupy 原子占用
@@ -398,12 +398,12 @@ func TestCreateOrderCouponPerUserLimit(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, 8.00, resp.PayAmount)
 
-	// ---- 第二次下单:validateCoupon 发现该用户已用满 → 拒绝 ----
+	// ---- 第二次下单:trade.validate 发现该用户已用满 → 拒绝 ----
 	cp.UsedCount = 1
 	e.mock.ExpectQuery(regexp.QuoteMeta("SELECT * FROM \"plans\"")).WillReturnRows(planRow(p))
 	e.mock.ExpectBegin()
 	e.mock.ExpectQuery(regexp.QuoteMeta("SELECT * FROM \"coupons\"")).WillReturnRows(couponRows)
-	// validateCoupon 内的 CountUsage(非锁定):该用户已用 1 次
+	// trade.validate 内的 CountUsage(非锁定):该用户已用 1 次
 	e.mock.ExpectQuery(regexp.QuoteMeta("SELECT count(*) FROM \"coupon_usages\"")).
 		WillReturnRows(sqlmock.NewRows([]string{"count(*)"}).AddRow(1))
 	e.mock.ExpectRollback()
@@ -446,7 +446,7 @@ func TestCreateOrderCouponLimitExceeded(t *testing.T) {
 	}).AddRow(cp.ID, cp.Code, cp.Type, cp.Value, cp.MinSpend, cp.LimitPerUser, cp.TotalLimit, cp.UsedCount,
 		cp.ValidPeriods, cp.PlanIDs, cp.StartedAt, cp.EndedAt, cp.IsEnable, now, now)
 	e.mock.ExpectQuery(regexp.QuoteMeta("SELECT * FROM \"coupons\"")).WillReturnRows(couponRows)
-	// validateCoupon 检查 used_count >= total_limit → 直接 ErrCoupon（未到 Occupy）
+	// trade.validate 检查 used_count >= total_limit → 直接 ErrCoupon（未到 Occupy）
 	e.mock.ExpectRollback()
 
 	_, err := svc.CreateOrder(ctx, 7, "idem-9", &model.CreateOrderReq{PlanID: 1, Period: "month", CouponCode: "LIMIT"})

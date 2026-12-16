@@ -3,7 +3,7 @@ import { expect, loginAs, enterPortal, openAdminMenu, test } from './fixtures'
 /**
  * 角色区分 E2E(管理端/用户端分拆布局):
  * - 管理员登录落点为门户分流页 #/portal,双卡片二选一(用户中心/管理后台);
- * - 管理端(AdminLayout)侧边栏/移动抽屉只含 13 项管理菜单,底部「返回用户中心」;
+ * - 管理端(AdminLayout)侧边栏/移动抽屉只含 18 项管理菜单,底部「返回用户中心」;
  * - 用户端侧边栏/抽屉不再出现管理菜单,管理员通过底部按钮/顶栏下拉进入管理端;
  * - 普通用户不可见管理入口,访问 /admin/* 进 403 页(守卫经 /user/profile 核实 role),
  *   /portal 保持重定向 /dashboard;普通 token 调 /admin 接口后端返回 40300。
@@ -229,7 +229,7 @@ test.describe('统计报表(F04)', () => {
     await openAdminMenu(page, '统计报表')
     await expect(page).toHaveURL(/#\/admin\/reports/)
 
-    // 营收退款趋势卡:标题 + 口径说明(余额部分新增于 2026-08-28)
+    // 营收退款趋势卡:标题 + 口径说明
     await expect(page.getByText('营收与退款趋势')).toBeVisible()
     await expect(page.getByText(/实线为现金部分、虚线为余额部分/)).toBeVisible()
 

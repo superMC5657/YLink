@@ -23,7 +23,6 @@ const message = useMessage()
 const dialog = useDialog()
 
 const statusFilter = ref<'' | OrderStatus>('')
-// 列表骨架归 useAdminList(C3 收敛);筛选值留视图,模板不动
 const { loading, list, total, page, pageSize, load, applyFilters, onPageChange } = useAdminList<
   AdminOrderItem,
   { status: '' | OrderStatus }
@@ -32,7 +31,6 @@ const { loading, list, total, page, pageSize, load, applyFilters, onPageChange }
 })
 
 function statusText(status: OrderStatus): string {
-  // 状态元深模块同源（用户端同形，不跨域复用键）
   return orderStatusLabel(status)
 }
 

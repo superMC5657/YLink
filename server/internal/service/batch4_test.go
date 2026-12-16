@@ -37,7 +37,7 @@ func TestSubscriptionRenderFallsBackToBuiltin(t *testing.T) {
 	nodes := sampleSubNodes()
 	builtin, err := subscribe.Clash{}.Build(u, nodes)
 	require.NoError(t, err)
-	// 与重构前逐字节一致：非空节点列表的输出以换行结尾
+	// 非空节点列表的输出须以换行结尾
 	assert.True(t, strings.HasSuffix(string(builtin), "\n"))
 
 	// 无自定义行 → 查询报错回退

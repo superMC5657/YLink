@@ -57,13 +57,11 @@ function onLogout() {
     @update:show="(v: boolean) => emit('update:show', v)"
   >
     <div class="flex h-full flex-col">
-      <!-- Logo -->
       <div class="flex h-16 shrink-0 items-center gap-3 border-b border-[var(--c-border)] px-5">
         <AppLogo :size="36" />
         <span class="text-16 font-700 text-[var(--c-text)]">{{ config.siteName }}</span>
       </div>
 
-      <!-- 菜单 -->
       <nav class="flex-1 overflow-y-auto px-3 py-3">
         <div v-for="group in groups" :key="group.label" class="mb-4">
           <div
@@ -90,7 +88,6 @@ function onLogout() {
         </div>
       </nav>
 
-      <!-- 底部用户 -->
       <div class="shrink-0 border-t border-[var(--c-border)] p-4">
         <div class="flex items-center gap-3">
           <span

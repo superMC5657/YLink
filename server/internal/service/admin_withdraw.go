@@ -11,8 +11,7 @@ import (
 	"ylink-backend/internal/repo"
 )
 
-// 提现域 module：审核打款/拒绝退回 + 工单附带信息。
-// 本 module 为 ticket-withdraw 唯一的写 seam 与读 seam，收敛此前散落的读写点。
+// 提现域 module：审核打款/拒绝退回 + 工单附带信息（ticket-withdraw 唯一的写/读 seam）。
 
 // ReviewWithdraw 管理端审核提现工单：approve=true 确认打款（线下打款，系统内记账）；
 // false 拒绝并自动退回佣金（防资损）。两类操作均关闭工单、写 commission_logs 流水与审计。

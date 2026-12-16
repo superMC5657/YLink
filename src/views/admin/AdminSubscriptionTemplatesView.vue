@@ -19,13 +19,11 @@ const dialog = useDialog()
 const loading = ref(false)
 const list = ref<AdminSubscriptionTemplateItem[]>([])
 
-// 编辑弹窗
 const modal = ref(false)
 const editingName = ref('')
 const saving = ref(false)
 const draft = ref({ content: '' })
 
-// 预览弹窗
 const previewModal = ref(false)
 const previewName = ref('')
 const previewLoading = ref(false)
@@ -174,7 +172,6 @@ onMounted(() => void load())
       </n-spin>
     </div>
 
-    <!-- 编辑弹窗 -->
     <n-modal
       v-model:show="modal"
       preset="card"
@@ -207,7 +204,6 @@ onMounted(() => void load())
       </template>
     </n-modal>
 
-    <!-- 预览弹窗 -->
     <n-modal
       v-model:show="previewModal"
       preset="card"

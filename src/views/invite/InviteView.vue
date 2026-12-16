@@ -167,9 +167,7 @@ onMounted(() => {
     <PageHeader :title="t('invite.title')" />
 
     <div class="flex flex-col gap-5 lg:flex-row">
-      <!-- 左列:邀请码 + 佣金记录 -->
       <div class="min-w-0 flex-1 space-y-5">
-        <!-- 邀请码卡 -->
         <div class="card-base p-5 md:p-6">
           <div class="mb-4 flex items-center justify-between">
             <h3 class="text-16 font-600 text-[var(--c-text)]">{{ t('invite.inviteCodes') }}</h3>
@@ -238,7 +236,6 @@ onMounted(() => {
             </n-table>
           </div>
 
-          <!-- 移动端卡片 -->
           <div v-else class="space-y-2">
             <div
               v-for="c in invite.codes"
@@ -275,7 +272,6 @@ onMounted(() => {
           </p>
         </div>
 
-        <!-- 佣金记录 -->
         <div class="card-base p-5 md:p-6">
           <h3 class="mb-4 text-16 font-600 text-[var(--c-text)]">
             {{ t('invite.commissionRecords') }}
@@ -401,7 +397,6 @@ onMounted(() => {
         </div>
       </div>
 
-      <!-- 右列:统计卡 -->
       <div class="w-full shrink-0 space-y-4 lg:w-80">
         <div class="grid grid-cols-2 gap-4 lg:grid-cols-1">
           <StatNumber
@@ -439,7 +434,6 @@ onMounted(() => {
           />
         </div>
 
-        <!-- 划转 / 提现按钮 -->
         <button class="btn-primary h-11 w-full text-14" @click="showTransfer = true">
           <AppIcon name="refresh" :size="16" />
           {{ t('invite.transfer') }}
@@ -451,7 +445,6 @@ onMounted(() => {
       </div>
     </div>
 
-    <!-- 划转弹窗 -->
     <n-modal
       v-model:show="showTransfer"
       preset="card"
@@ -490,7 +483,6 @@ onMounted(() => {
       </div>
     </n-modal>
 
-    <!-- 提现弹窗（F02,仅代理商） -->
     <n-modal
       v-model:show="showWithdraw"
       preset="card"
@@ -547,7 +539,6 @@ onMounted(() => {
       </div>
     </n-modal>
 
-    <!-- 分享面板:二维码 + 复制链接 + 系统分享(移动端优先) -->
     <SharePanel
       v-model:show="showShare"
       :title="t('invite.title')"

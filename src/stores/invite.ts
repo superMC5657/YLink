@@ -27,7 +27,6 @@ export const inviteTransport = {
       query: { page: q.page, page_size: q.page_size },
     }),
   transfer: (body: TransferReq) => http.post<TransferResp>('/invite/transfer', { body }),
-  // 佣金提现（F02，仅代理商）
   withdraw: (body: WithdrawCreateReq) => http.post<WithdrawItem>('/invite/withdraw', { body }),
   withdraws: (q: PageQuery = {}) =>
     http.get<PageResult<WithdrawItem>>('/invite/withdraws', {
@@ -110,7 +109,6 @@ export const useInviteStore = defineStore('invite', {
       }
       return data
     },
-    // 佣金提现（F02，仅代理商）
     async fetchWithdraws(page = 1, pageSize = 10) {
       const data = await inviteTransport.withdraws({ page, page_size: pageSize })
       this.withdraws = data?.list ?? []

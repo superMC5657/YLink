@@ -30,7 +30,7 @@ type transportConfig struct {
 	Path string `json:"path,omitempty"`
 }
 
-// Build 渲染内置 sing-box 模板（深模块缝线：经由 RenderBuiltin，输出与原硬编码一致）。
+// Build 渲染内置 sing-box 模板。
 func (SingBox) Build(u *User, nodes []Node) ([]byte, error) {
 	return RenderBuiltin("sing-box", u, nodes)
 }

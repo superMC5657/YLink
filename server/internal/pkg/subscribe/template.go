@@ -23,7 +23,7 @@ type TemplateData struct {
 	Links      string // v2ray：分享链接（换行分隔，整体输出仍经 base64）
 }
 
-// builtinClashTemplate 内置 Clash 模板：渲染结果与重构前硬编码 Build 输出逐字节一致。
+// builtinClashTemplate 内置 Clash 模板。
 const builtinClashTemplate = `mixed-port: 7890
 allow-lan: false
 mode: rule
@@ -34,8 +34,7 @@ limit-speed: {{.SpeedLimit}}
 proxies:
 {{.NodeBlock}}`
 
-// builtinSingBoxTemplate 内置 sing-box 模板：{{.Outbounds}} 为 MarshalIndent(outbounds,"  ","  ")，
-// 嵌入后与重构前硬编码 Build 输出逐字节一致。
+// builtinSingBoxTemplate 内置 sing-box 模板（{{.Outbounds}} 为 MarshalIndent(outbounds,"  ","  ")）。
 const builtinSingBoxTemplate = `{
   "log": {
     "level": "info"

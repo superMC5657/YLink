@@ -142,7 +142,6 @@ onBeforeUnmount(stopPolling)
     :mask-closable="phase !== 'paid'"
     @update:show="(v: boolean) => emit('update:show', v)"
   >
-    <!-- 加载 -->
     <div v-if="phase === 'loading'" class="flex flex-col items-center gap-4 py-10">
       <span
         class="h-8 w-8 animate-spin rounded-full border-3 border-[var(--c-border)] border-t-[var(--c-primary)]"
@@ -150,7 +149,6 @@ onBeforeUnmount(stopPolling)
       <span class="text-14 text-[var(--c-text-sub)]">{{ t('plan.orderCreating') }}</span>
     </div>
 
-    <!-- 二维码 -->
     <div v-else-if="phase === 'qrcode'" class="flex flex-col items-center gap-4 py-2">
       <div class="rounded-2xl border border-[var(--c-border)] p-3">
         <img
@@ -167,7 +165,6 @@ onBeforeUnmount(stopPolling)
       <CountdownPill :remaining="remaining" />
     </div>
 
-    <!-- 跳转 -->
     <div v-else-if="phase === 'url'" class="flex flex-col items-center gap-4 py-4">
       <span
         class="flex h-16 w-16 items-center justify-center rounded-full"
@@ -182,7 +179,6 @@ onBeforeUnmount(stopPolling)
       <CountdownPill :remaining="remaining" />
     </div>
 
-    <!-- 成功 -->
     <div v-else-if="phase === 'paid'" class="flex flex-col items-center gap-3 py-6 text-center">
       <span
         class="flex h-18 w-18 items-center justify-center rounded-full"
@@ -213,7 +209,6 @@ onBeforeUnmount(stopPolling)
       </button>
     </div>
 
-    <!-- 失败 -->
     <div v-else class="flex flex-col items-center gap-3 py-6">
       <span
         class="flex h-16 w-16 items-center justify-center rounded-full"

@@ -234,7 +234,7 @@ func (moduleRenderer) Render(in RenderInput) ([]byte, bool, error) {
 	}
 }
 
-// RenderBuiltin 内置渲染 adapter：三生成器 Build 共用同一缝线，消除三处重复的数据构造。
+// RenderBuiltin 内置渲染 adapter，供三生成器 Build 共用。
 func RenderBuiltin(format string, u *User, nodes []Node) ([]byte, error) {
 	data, err := BuildTemplateData(format, u, nodes, "", "")
 	if err != nil {

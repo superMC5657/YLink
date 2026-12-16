@@ -49,13 +49,11 @@ watch(
 
 <template>
   <div class="card-base card-hoverable flex flex-col p-6">
-    <!-- 名称 -->
     <h3 class="text-center text-18 font-600 text-[var(--c-text)]">{{ plan.name }}</h3>
     <p class="mt-0.5 text-center text-14 text-[var(--c-text-sub)]">
       {{ t('plan.traffic') }} {{ plan.traffic_gb }}G
     </p>
 
-    <!-- 价格区 -->
     <div class="mt-4 flex items-baseline justify-center gap-1.5">
       <PriceText :value="price" :size="34" />
       <span class="text-14 text-[var(--c-text-sub)]">/{{ periodLabel(currentPeriod) }}</span>
@@ -64,7 +62,6 @@ watch(
       </StatusBadge>
     </div>
 
-    <!-- 周期切换 -->
     <div class="mt-4 flex justify-center gap-1.5">
       <button
         v-for="p in periods"
@@ -81,7 +78,6 @@ watch(
       </button>
     </div>
 
-    <!-- 流量/带宽 -->
     <div
       class="mt-5 flex justify-center gap-6 rounded-xl py-3"
       style="background-color: var(--c-bg-hover)"
@@ -104,7 +100,6 @@ watch(
       </div>
     </div>
 
-    <!-- 描述 -->
     <!-- eslint-disable vue/no-v-html -- 白名单:contentHtml 经 renderMarkdown(DOMPurify)过滤 -->
     <div
       class="plan-content mt-4 flex-1 text-14 leading-6 text-[var(--c-text-sub)]"
@@ -112,7 +107,6 @@ watch(
     />
     <!-- eslint-enable vue/no-v-html -->
 
-    <!-- 购买 -->
     <button
       class="mt-5 h-11 w-full cursor-pointer rounded-[var(--r-control)] border border-[var(--c-primary)] text-14 font-500 text-[var(--c-primary-text)] transition-all duration-[var(--t-base)] hover:bg-[var(--c-primary)] hover:text-white active:scale-98"
       @click="emit('buy', plan)"

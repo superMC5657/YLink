@@ -279,7 +279,6 @@ const {
       </n-spin>
     </div>
 
-    <!-- 分组列表 -->
     <div class="card-base mt-5 p-5">
       <div class="mb-3 flex items-center justify-between">
         <h2 class="text-16 font-600 text-[var(--c-text)]">{{ t('adminNodes.groupTitle') }}</h2>
@@ -318,7 +317,6 @@ const {
       </div>
     </div>
 
-    <!-- 节点弹窗 -->
     <NodeFormDialog
       v-model:show="nodeModal"
       :form="nodeForm"
@@ -328,7 +326,6 @@ const {
       @save="saveNode"
     />
 
-    <!-- 分组弹窗 -->
     <GroupFormDialog
       v-model:show="groupModal"
       v-model:name="groupName"
@@ -338,7 +335,6 @@ const {
       @save="saveGroup"
     />
 
-    <!-- F09 批量修改公共字段弹窗 -->
     <NodeBatchDialog
       v-model:show="batchModal"
       v-model:status="batchStatus"
@@ -350,7 +346,6 @@ const {
       @save="saveBatchUpdate"
     />
 
-    <!-- F09 排序弹窗 -->
     <SortDialog
       v-model:show="sortModal"
       :items="sortItems"
@@ -362,7 +357,6 @@ const {
       @save="saveSort"
     />
 
-    <!-- F17 节点一键部署与配置弹窗 -->
     <NodeInstallDialog
       v-model:show="installModal"
       :node="installingNode"

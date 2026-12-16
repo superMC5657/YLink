@@ -9,9 +9,7 @@ import (
 	"ylink-backend/internal/pkg/resp"
 )
 
-// param 解析唯一 owner：handler 与 handler/admin 双份 pageParams/idParam 在此收敛，
-// admin 侧仅留薄 adapter。分页钳制唯一 owner 为 pkg/page（ADR-0004，ADR-0001
-// PageOK 边界不动）：解析即钳制，service/repo 不再逐 List 手写。
+// 统一分页参数与路径 id 解析，分页钳制委托 pkg/page（ADR-0004）。
 
 // PageParams 分页查询解析：page/page_size，缺省 1/10，越界回落（标准档）。
 func PageParams(c *gin.Context) (int, int) {

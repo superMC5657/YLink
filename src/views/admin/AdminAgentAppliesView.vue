@@ -17,7 +17,6 @@ const message = useMessage()
 const dialog = useDialog()
 
 const statusFilter = ref<'' | AdminApplyStatus>('')
-// 列表骨架归 useAdminList(C3 收敛);筛选值留视图,模板不动
 const { loading, list, total, page, pageSize, load, applyFilters, onPageChange } = useAdminList<
   AdminAgentApplyItem,
   { status: '' | AdminApplyStatus }
@@ -26,7 +25,6 @@ const { loading, list, total, page, pageSize, load, applyFilters, onPageChange }
 })
 
 function statusText(status: AdminApplyStatus): string {
-  // 状态元深模块同源（文案与徽标同源，不跨域复用）
   return agentApplyStatusLabel(status)
 }
 

@@ -2,13 +2,10 @@ import { i18n } from '@/i18n'
 
 /**
  * 状态元深模块(C4):(domain, status) → { labelKey, badge } 的唯一数据表。
- *
- * 收敛前 format.ts 以 ~14 个近似函数各持小表,用户/管理两端同形只靠注释维系
- * (已漂移过一次,见 aa7df0f)。本表是该映射的唯一归属:
  * 语义真不同的域各占一行(i18n 键不强行合并),形态相同的域由对称断言锁定。
  *
  * 约定:
- * - 未知 status 走同域 FALLBACK(各域回落语义与收敛前逐字一致,含三元函数的 danger 偏向);
+ * - 未知 status 走同域 FALLBACK(保留三元函数的 danger 偏向);
  * - server 行兼带 color(圆点/文字着色沿用),徽标只读 badge,不再从色值反推;
  * - 新增状态只加一行 + 单测期望表一行,零边际成本。
  */
@@ -103,7 +100,7 @@ export const statusTable: Record<StatusDomain, Record<number, StatusRow>> = {
   },
 }
 
-/** 未知 status 回落(与收敛前各函数回落逐字一致,含三元函数的 danger 偏向) */
+/** 未知 status 回落(保留三元函数的 danger 偏向) */
 const statusFallback: Record<
   StatusDomain,
   { labelKey: string; badge: StatusBadge; color?: string }
@@ -136,12 +133,10 @@ function tt(key: string): string {
   return i18n.global.t(key, {})
 }
 
-/** 文案 */
 export function statusLabel(domain: StatusDomain, status: number): string {
   return tt(statusMeta(domain, status).labelKey)
 }
 
-/** 徽标 */
 export function statusBadge(domain: StatusDomain, status: number): StatusBadge {
   return statusMeta(domain, status).badge
 }

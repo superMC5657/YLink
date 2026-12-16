@@ -12,7 +12,7 @@ type V2ray struct{}
 
 func (V2ray) Format() string { return "v2ray" }
 
-// Build 渲染内置 v2ray 模板（深模块缝线：经由 RenderBuiltin，输出与原硬编码一致）。
+// Build 渲染内置 v2ray 模板。
 func (V2ray) Build(u *User, nodes []Node) ([]byte, error) {
 	return RenderBuiltin("v2ray", u, nodes)
 }

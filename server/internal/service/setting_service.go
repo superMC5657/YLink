@@ -55,8 +55,7 @@ func (s *SettingService) Invalidate(ctx context.Context, key string) {
 	s.rdb.Del(ctx, redispkg.Key("cache", "settings", key))
 }
 
-// jsonIntOf settings-JSON 整数项解析唯一口：字段缺失/类型不符/解析失败/非正值
-// 一律回退默认值（收敛前 5 处各自「读 raw + Unmarshal + 回退」的两式访问）。
+// jsonIntOf settings-JSON 整数项解析唯一口：字段缺失/类型不符/解析失败/非正值一律回退默认值。
 func jsonIntOf(raw, field string, def int) int {
 	var m map[string]json.Number
 	if json.Unmarshal([]byte(raw), &m) != nil {

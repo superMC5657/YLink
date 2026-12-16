@@ -4,12 +4,9 @@ import type { PageResult } from '@/types/api'
 
 /**
  * 管理端列表深模块(C3 transport-core 收敛,决策见 ADR-0003)。
- *
- * 收敛前各域(用户/节点/订单/工单…)各抄一份骨架:
- * loading/list/total/page/load/onPageChange + 多选 + 批量汇总,行为靠人工对齐。
- * 本模块是该骨架的唯一归属,自带三层深:
+ * 本模块是列表骨架的唯一归属,自带三层深:
  *   1. 钳制:page/page_size 进出均按后端同形规则钳制(utils/adminList);
- *   2. 多选:行选/全选/清空 + 批量结果汇总(文案与收敛前逐字一致);
+ *   2. 多选:行选/全选/清空 + 批量结果汇总;
  *   3. 错误恢复与空页回退:失败保留旧表并重抛(http 层已 toast);
  *      因删空翻到无数据的页时自动退一页重取(单步有界,首页空即接受)。
  *
@@ -17,13 +14,11 @@ import type { PageResult } from '@/types/api'
  * 确认弹窗等域语义留在各组合式函数,本模块不碰。
  */
 
-/** 批量失败明细(与收敛前 useAdminSelection 同形) */
 export interface AdminBatchFailedItem {
   id: number
   reason: string
 }
 
-/** 批量结果汇总(与收敛前 useAdminSelection 同形) */
 interface AdminBatchResult {
   success: number
   failed: AdminBatchFailedItem[]
@@ -151,7 +146,7 @@ export function useAdminList<TItem, TQuery extends Record<string, unknown>>(
     return fetchPage()
   }
 
-  // ---- 多选(自 useAdminSelection 整体搬入,语义逐字一致) ----
+  // ---- 多选 ----
   const selectedIds = ref<number[]>([])
 
   function isSelected(id: number): boolean {
@@ -179,7 +174,7 @@ export function useAdminList<TItem, TQuery extends Record<string, unknown>>(
     selectedIds.value = []
   }
 
-  // ---- 批量汇总(自 useAdminSelection 整体搬入,文案逐字一致) ----
+  // ---- 批量汇总 ----
   function reportBatch(title: string, resp: AdminBatchResult) {
     reportBatchResult(
       notify,

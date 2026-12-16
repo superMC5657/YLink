@@ -25,7 +25,7 @@ export async function injectAuth(page: Page): Promise<void> {
 }
 
 /**
- * 角色区分链路共享步骤(admin.spec / withdraw.spec 共用,收敛前两份逐字重复):
+ * 角色区分链路共享步骤(admin.spec / withdraw.spec 共用):
  * - loginAs:表单登录,管理员落点为门户分流页 #/portal(spec admin-console-split §3.4);
  * - enterPortal:门户双卡片二选一(entryText = 卡片标题);
  * - openAdminMenu:desktop 侧边栏常驻直接点菜单;mobile(视口 < 768)菜单在抽屉里,先开抽屉。

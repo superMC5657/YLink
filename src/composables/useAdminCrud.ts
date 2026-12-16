@@ -6,9 +6,8 @@ import { useMessage, useDialog } from 'naive-ui'
  * 非分页 CRUD 脚手架深模块(公告/知识库/套餐/优惠券共用,参照 useAdminList 的收敛方式):
  * loading/list/modal/editingId/saving/form + openCreate/openEdit/save/remove 一处归属。
  *
- * 收敛前四份视图各抄一份骨架且表单缺省字面量写两遍(reactive 初始化 + openCreate);
- * 本模块以 emptyForm 为缺省唯一来源,两处共用。域语义(字段校验文案、删除确认文案、
- * 弹窗打开时的附加装配如知识库分类联动)经回调留在各视图。
+ * 以 emptyForm 为表单缺省唯一来源,reactive 初始化与 openCreate 共用。
+ * 域语义(字段校验文案、删除确认文案、弹窗打开时的附加装配如知识库分类联动)经回调留在各视图。
  * 提示/确认标题传 i18n key,由本模块统一 t(避免构造期快照 locale);
  * 依条目拼装的 content 回调在触发时求值,视图内 t() 无快照问题。
  */

@@ -243,11 +243,9 @@ onMounted(() => {
     <h1 class="mb-5 text-20 font-600 text-[var(--c-text)]">{{ t('profile.title') }}</h1>
 
     <div class="flex flex-col gap-5 lg:flex-row">
-      <!-- 左列 -->
       <div class="min-w-0 flex-1 space-y-5">
         <BannerStatCard />
 
-        <!-- 通知设置 -->
         <div class="card-base p-5 md:p-6">
           <h3 class="mb-4 text-16 font-600 text-[var(--c-text)]">
             {{ t('profile.notifySettings') }}
@@ -278,7 +276,6 @@ onMounted(() => {
           </div>
         </div>
 
-        <!-- 会话管理（F14） -->
         <div class="card-base p-5 md:p-6">
           <div class="mb-4 flex items-center justify-between">
             <h3 class="text-16 font-600 text-[var(--c-text)]">{{ t('profile.sessions') }}</h3>
@@ -325,7 +322,6 @@ onMounted(() => {
           <p class="mt-3 text-13 text-[var(--c-text-sub)]">{{ t('profile.sessionsTip') }}</p>
         </div>
 
-        <!-- Telegram -->
         <div class="card-base p-5 md:p-6">
           <h3 class="mb-4 text-16 font-600 text-[var(--c-text)]">{{ t('profile.telegram') }}</h3>
           <div class="grid gap-3 sm:grid-cols-2">
@@ -404,9 +400,7 @@ onMounted(() => {
         </div>
       </div>
 
-      <!-- 右列 -->
       <div class="w-full shrink-0 space-y-5 lg:w-95">
-        <!-- 修改密码 -->
         <div class="card-base p-5 md:p-6">
           <h3 class="mb-5 text-16 font-600 text-[var(--c-text)]">
             {{ t('profile.resetPassword') }}
@@ -463,7 +457,6 @@ onMounted(() => {
           </div>
         </div>
 
-        <!-- 重置订阅 -->
         <div class="card-base p-5 md:p-6">
           <h3 class="mb-4 text-16 font-600 text-[var(--c-text)]">
             {{ t('profile.resetSubscribe') }}
@@ -488,7 +481,6 @@ onMounted(() => {
           </button>
         </div>
 
-        <!-- 关于与更新(仅桌面端) -->
         <div v-if="isTauri()" class="card-base p-5 md:p-6">
           <h3 class="mb-4 text-16 font-600 text-[var(--c-text)]">{{ t('update.checkUpdate') }}</h3>
           <div class="mb-4 flex items-center justify-between text-14">
@@ -507,7 +499,6 @@ onMounted(() => {
       </div>
     </div>
 
-    <!-- 重置确认弹窗 -->
     <n-modal
       v-model:show="showResetModal"
       preset="card"
@@ -532,7 +523,6 @@ onMounted(() => {
       </div>
     </n-modal>
 
-    <!-- 新订阅链接展示 -->
     <n-modal
       :show="!!newSubscribeUrl"
       preset="card"
@@ -565,7 +555,6 @@ onMounted(() => {
       <p class="mt-3 text-14 text-[var(--c-warning)]">{{ t('profile.resetSubscribeTip') }}</p>
     </n-modal>
 
-    <!-- Telegram 绑定验证码弹窗（F12） -->
     <n-modal
       v-model:show="bindModal"
       preset="card"

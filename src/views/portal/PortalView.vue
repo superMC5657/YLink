@@ -48,7 +48,6 @@ function onLogout() {
     class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-8"
     style="background-color: var(--c-bg-app)"
   >
-    <!-- 氛围背景(与 AuthLayout 一致) -->
     <div class="pointer-events-none absolute inset-0 overflow-hidden">
       <div
         class="absolute -top-32 -left-32 h-96 w-96 rounded-full opacity-25 blur-3xl"
@@ -60,14 +59,12 @@ function onLogout() {
       />
     </div>
 
-    <!-- 右上角语言/主题 -->
     <div class="absolute top-4 right-4 z-10 flex items-center gap-2">
       <LanguageToggle />
       <ThemeToggle />
     </div>
 
     <div class="relative z-1 w-full max-w-160">
-      <!-- 品牌区 -->
       <div class="mb-8 flex flex-col items-center gap-2">
         <AppLogo :size="56" />
         <h1 class="text-22 font-700 text-[var(--c-text)]">{{ config.siteName }}</h1>
@@ -76,7 +73,6 @@ function onLogout() {
         </p>
       </div>
 
-      <!-- 分流双卡片 -->
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
         <button
           v-for="entry in entries"
@@ -95,7 +91,6 @@ function onLogout() {
         </button>
       </div>
 
-      <!-- 退出登录 -->
       <div class="mt-6 flex justify-center">
         <button
           class="flex h-10 cursor-pointer items-center gap-2 rounded-[var(--r-control)] px-4 text-14 text-[var(--c-text-sub)] transition-colors hover:bg-[var(--c-bg-hover)] hover:text-[var(--c-danger)]"

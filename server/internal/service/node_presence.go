@@ -11,16 +11,9 @@ import (
 	"ylink-backend/internal/model"
 )
 
-// 节点在线状态深 presence Module：Key 形状 + TTL + 在线/负载语义的唯一拥有者。
-//
-// 收敛前：写端（node_service.Report 手拼 "node:heartbeat:%d"/"node:stats:%d"）与
-// 读端（admin_crud.ListAllServers 手拼同 Key + MGet + 解析）在 Seam 处以裸字符串
-// 耦合，TTL/形状一改两端加 mock 全要动；mock 的 system 形状已漂移。
-// 收敛后：写端只报原始心跳，读端只问“在线否、负载如何”，Key 形状与 TTL 改动
-// 收进唯一 owner，上报、列表与 mock 对齐同一形状（model.NodeSystemStats）。
-//
-// Depth 所在：在线判定（心跳存在即在线）+ 负载富化（stats JSON 解析降级）+
-// TTL 语义（心跳 90s / 快照 180s）。
+// 节点在线状态 presence Module：Key 形状、TTL 与在线/负载语义的唯一拥有者。
+// 写端仅上报原始心跳，读端查询在线状态与系统负载（model.NodeSystemStats），
+// Key 形状与 TTL（心跳 90s / 快照 180s）集中于本文件。
 
 const (
 	// PresenceHeartbeatTTL 心跳存活：90s 无上报即离线。

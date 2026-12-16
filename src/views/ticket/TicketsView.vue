@@ -124,7 +124,6 @@ onMounted(() => void ticket.fetch())
       </n-spin>
     </div>
 
-    <!-- 新建工单 -->
     <n-modal
       v-model:show="showCreate"
       preset="card"

@@ -191,7 +191,6 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <!-- 汇总卡 -->
     <div class="mb-5 grid grid-cols-3 gap-4">
       <div class="card-base flex flex-col items-center gap-1 p-4">
         <span class="text-14 text-[var(--c-text-sub)]">{{ t('traffic.upload') }}</span>
@@ -211,12 +210,10 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <!-- 图表 -->
     <div class="card-base mb-5 p-4 md:p-6">
       <div ref="chartRef" class="h-70 w-full" />
     </div>
 
-    <!-- 明细表 -->
     <div class="card-base p-4 md:p-6">
       <n-table :bordered="false" class="w-full">
         <thead>

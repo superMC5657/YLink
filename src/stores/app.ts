@@ -60,7 +60,6 @@ export const useAppStore = defineStore('app', {
       await flushStorage()
       window.location.reload()
     },
-    /** 系统主题变化时实时响应 */
     initSystemThemeListener() {
       window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
         if (this.themeMode === 'system') this.applyTheme()

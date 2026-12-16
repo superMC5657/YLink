@@ -37,7 +37,6 @@ function go(path: string) {
     class="flex h-full shrink-0 flex-col border-r border-r-solid border-[var(--c-card-border)] bg-[var(--c-bg-card)] transition-[width] duration-300"
     :style="{ width: collapsed ? '72px' : '200px' }"
   >
-    <!-- Logo 区 -->
     <div
       class="flex h-16 shrink-0 items-center gap-3 px-5"
       :class="collapsed ? 'justify-center px-0' : ''"
@@ -48,7 +47,6 @@ function go(path: string) {
       </span>
     </div>
 
-    <!-- 分组菜单 -->
     <nav class="flex-1 overflow-y-auto px-3 py-2">
       <div v-for="group in groups" :key="group.label" class="mb-4">
         <div

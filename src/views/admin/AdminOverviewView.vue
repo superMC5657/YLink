@@ -153,7 +153,6 @@ onMounted(() => void load())
         />
       </div>
 
-      <!-- 快速入口:按运营频率分组 -->
       <div class="card-base mt-5 p-5">
         <h2 class="mb-4 text-16 font-600 text-[var(--c-text)]">
           {{ t('adminOverview.quickActions') }}

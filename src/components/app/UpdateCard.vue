@@ -114,7 +114,6 @@ onBeforeUnmount(() => {
           {{ info.body }}
         </p>
 
-        <!-- 下载进度 -->
         <div v-if="downloading" class="mb-3">
           <div
             class="h-1.5 w-full overflow-hidden rounded-full"

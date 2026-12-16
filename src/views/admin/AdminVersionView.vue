@@ -52,7 +52,6 @@ onMounted(() => void load())
     </PageHeader>
 
     <div class="grid gap-4 lg:grid-cols-2">
-      <!-- 当前版本 -->
       <div class="card-base p-5 md:p-6">
         <h3 class="mb-4 text-16 font-600 text-[var(--c-text)]">
           {{ t('adminVersion.current') }}
@@ -91,7 +90,6 @@ onMounted(() => void load())
         <p class="mt-4 text-13 text-[var(--c-text-sub)]">{{ t('adminVersion.hint') }}</p>
       </div>
 
-      <!-- 变更日志 -->
       <div class="card-base p-5 md:p-6">
         <h3 class="mb-4 text-16 font-600 text-[var(--c-text)]">
           {{ t('adminVersion.changelog') }}

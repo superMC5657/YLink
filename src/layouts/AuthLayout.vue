@@ -17,7 +17,6 @@ void config.fetchConfig()
     class="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-8"
     style="background-color: var(--c-bg-app)"
   >
-    <!-- 氛围背景 -->
     <div class="pointer-events-none absolute inset-0 overflow-hidden">
       <div
         class="absolute -top-32 -left-32 h-96 w-96 rounded-full opacity-25 blur-3xl"
@@ -29,13 +28,11 @@ void config.fetchConfig()
       />
     </div>
 
-    <!-- 右上角语言/主题 -->
     <div class="absolute top-4 right-4 z-10 flex items-center gap-2">
       <LanguageToggle />
       <ThemeToggle />
     </div>
 
-    <!-- 卡片 -->
     <div class="relative z-1 w-full max-w-105">
       <div class="mb-6 flex flex-col items-center gap-3">
         <AppLogo :size="56" />

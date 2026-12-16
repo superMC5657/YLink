@@ -127,7 +127,6 @@ onMounted(() => void load())
       </n-spin>
     </div>
 
-    <!-- 新建/编辑弹窗 -->
     <n-modal
       v-model:show="modal"
       preset="card"
@@ -167,7 +166,6 @@ onMounted(() => void load())
       </template>
     </n-modal>
 
-    <!-- F15 排序弹窗 -->
     <SortDialog
       v-model:show="sortModal"
       :items="sortItems"

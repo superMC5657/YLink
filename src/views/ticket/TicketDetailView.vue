@@ -86,7 +86,6 @@ onMounted(async () => {
 
 <template>
   <div class="flex h-[calc(100vh-13rem)] flex-col">
-    <!-- 头部 -->
     <div class="mb-4 flex items-center gap-3">
       <button
         class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[var(--c-text-sub)] transition-colors hover:bg-[var(--c-bg-hover)]"
@@ -120,7 +119,6 @@ onMounted(async () => {
       </button>
     </div>
 
-    <!-- 消息流 -->
     <div ref="listRef" class="card-base flex-1 space-y-4 overflow-y-auto p-4 md:p-6">
       <n-spin :show="loading">
         <div v-if="detail" class="space-y-4">
@@ -163,7 +161,6 @@ onMounted(async () => {
       </n-spin>
     </div>
 
-    <!-- 回复区 -->
     <div class="mt-4">
       <div
         v-if="isClosed"

@@ -33,7 +33,6 @@ export const useServerStore = defineStore('server', {
         this.lastUpdated = Date.now()
       })
     },
-    /** 60s 静默轮询 */
     startPolling() {
       this.stopPolling()
       this.timer = setInterval(() => {

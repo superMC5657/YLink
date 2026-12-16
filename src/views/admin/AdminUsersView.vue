@@ -217,7 +217,6 @@ const {
       </div>
     </div>
 
-    <!-- 调余额弹窗 -->
     <UserBalanceDialog
       v-model:show="balanceModal"
       v-model:amount="balanceAmount"
@@ -227,7 +226,6 @@ const {
       @save="saveBalance"
     />
 
-    <!-- 角色调整弹窗 -->
     <UserRoleDialog
       v-model:show="roleModal"
       v-model:role="roleValue"
@@ -236,7 +234,6 @@ const {
       @save="saveRole"
     />
 
-    <!-- F05 批量调余额弹窗 -->
     <UserBatchBalanceDialog
       v-model:show="batchBalanceModal"
       v-model:amount="batchBalanceAmount"
@@ -246,7 +243,6 @@ const {
       @save="saveBatchBalance"
     />
 
-    <!-- F05 发送邮件弹窗 -->
     <UserMailDialog
       v-model:show="mailModal"
       v-model:subject="mailSubject"

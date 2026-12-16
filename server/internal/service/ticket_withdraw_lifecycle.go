@@ -13,15 +13,8 @@ import (
 )
 
 // 提现工单生命周期深 Module：提交、审核、关闭的不变式唯一拥有者。
-//
-// 收敛前：不可关闭/不可重开靠注释 + 三处 Module 里的 if-guard 活着，
-// 用户侧与管理侧详情各写一遍 info 助手，提交的四写只在 invite 侧。
-// 收敛后：用户路径与管理路径走同一生命周期，卡住佣金的情况无法表达——
-// 提交即扣佣（同事务行锁防双花）、提现工单不可由用户关闭/重开、
-// 管理端只能经 pay/reject 审核闭环（直接關单被拒，被扣佣金不会长期停留）。
-// 审计目标保持单个 ID（批量摘要 batch:<count> 仅批量侧，提现不混用）。
-//
-// Depth 所在：提交四写 + 审核三态 + 关/重开不变式的组合语义。
+// 提交即扣佣（同事务行锁防双花），提现工单不可由用户关闭或重开，
+// 仅可由管理端经 pay/reject 审核闭环；审计目标保持单个用户 ID。
 
 // guardUserCloseWithdraw 用户关闭前不变式：提现工单不可由用户关闭。
 // 其生命周期由管理员 pay/reject 审核闭环（提交即扣减佣金），用户关闭后
@@ -134,7 +127,7 @@ type withdrawReviewOut struct {
 
 // reviewWithdrawTx 生命周期·审核：取工单 → 取提现单（行锁）→ pay 确认打款 /
 // reject 自动退回佣金（提交时已扣减，拒绝必须原路退回防资损）→ 流水同步三态 →
-// 關单 + 系统消息留痕。DB 操作顺序与历史一致（mock 顺序敏感）。
+// 关单 + 系统消息留痕（DB 操作顺序需与提现审核测试 sqlmock 期望保持一致）。
 func reviewWithdrawTx(tx *gorm.DB, repos *repo.Repos, ticketID, adminID int64, approve bool, remark string) (*withdrawReviewOut, error) {
 	ticket, err := repos.Ticket.GetByID(tx, ticketID)
 	if err != nil {

@@ -29,7 +29,6 @@ onMounted(() => {
   }
 })
 
-// 路由切换关闭抽屉
 watch(
   () => route.path,
   () => {
@@ -40,7 +39,6 @@ watch(
 
 <template>
   <div class="flex h-screen w-full overflow-hidden">
-    <!-- 桌面/平板:管理侧边栏 -->
     <AdminSidebar v-if="!isMobile" class="hidden md:flex" />
 
     <div class="flex min-w-0 flex-1 flex-col">

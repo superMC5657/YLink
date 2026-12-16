@@ -70,7 +70,7 @@ func SessionKillKey(userID int64) string {
 
 // SessionAccessAllowed 会话准入读 seam：middleware 唯一提问口。
 // 返回 ok=false 时 reason 为 "sv"（版本号漂移）或 "kill"（单会话踢下线）。
-// Redis 异常退化为放行（TTL 自然过期兜底），与历史行为一致。
+// Redis 异常时降级放行（由 access TTL 自然过期兜底）。
 func SessionAccessAllowed(ctx context.Context, rdb *redis.Client, userID int64, jti string, sv int64) (ok bool, reason string) {
 	pipe := rdb.Pipeline()
 	svCmd := pipe.Get(ctx, SessionVersionKey(userID))

@@ -21,7 +21,7 @@ import (
 )
 
 // ---- 收银台与支付回调(Checkout / HandleNotify / 回执邮件) ----
-// 渠道分支与履约后置经由 trade module 的 seam 收口，不再散落于各处。
+// 渠道分支与履约后置经由 trade module 的 seam 收口。
 
 // Checkout POST /orders/{no}/checkout 拉起支付或余额直付。
 func (s *OrderService) Checkout(ctx context.Context, userID int64, orderNo, method string) (*model.CheckoutResp, error) {

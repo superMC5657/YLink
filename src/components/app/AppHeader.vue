@@ -104,17 +104,12 @@ function onLogout() {
     <span v-else-if="isMobile" class="text-16 font-700 text-[var(--c-text)]">{{
       config.siteName
     }}</span>
-    <!-- 桌面:占位撑开布局(原页面标题已移除) -->
+    <!-- 桌面占位 -->
     <span v-else class="flex-1" />
 
     <div class="flex items-center gap-2">
-      <!-- 语言(滑动切换,仿主题切换) -->
       <LanguageToggle />
-
-      <!-- 主题 -->
       <ThemeToggle />
-
-      <!-- 用户 -->
       <n-dropdown trigger="click" :options="dropdownOptions" @select="onDropdownSelect">
         <button
           class="flex cursor-pointer items-center gap-2 rounded-[var(--r-control)] px-2 py-1 transition-colors hover:bg-[var(--c-bg-hover)]"

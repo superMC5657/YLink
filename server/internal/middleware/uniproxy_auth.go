@@ -60,7 +60,6 @@ func abortUniProxyUnauthorized(c *gin.Context) {
 // 具备权威 Redis 缓存加速（TTL 60s），节点不存在、密钥不匹配或状态非正常（status != 1 && status != 2）均返回 HTTP 401 标准信封。
 func UniProxyAuth(lookup UniProxyLookupFunc, rdb *redis.Client) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		// 1. 提取 node_id
 		nodeIDStr := strings.TrimSpace(c.Query("node_id"))
 		if nodeIDStr == "" {
 			abortUniProxyUnauthorized(c)
@@ -73,7 +72,6 @@ func UniProxyAuth(lookup UniProxyLookupFunc, rdb *redis.Client) gin.HandlerFunc 
 			return
 		}
 
-		// 2. 提取 token
 		token := strings.TrimSpace(c.Query("token"))
 		if token == "" {
 			token = strings.TrimSpace(c.GetHeader("Token"))
@@ -92,7 +90,7 @@ func UniProxyAuth(lookup UniProxyLookupFunc, rdb *redis.Client) gin.HandlerFunc 
 		ctx := c.Request.Context()
 		cacheKey := UniProxyTokenCacheKey(nodeID)
 
-		// 3. 权威 Redis 缓存校验：命中但 token 不匹配立即 401（不回源 DB）
+		// 权威 Redis 缓存校验：命中但 token 不匹配立即 401（不回源 DB）
 		if rdb != nil {
 			cachedToken, err := rdb.Get(ctx, cacheKey).Result()
 			if err == nil {
@@ -107,7 +105,6 @@ func UniProxyAuth(lookup UniProxyLookupFunc, rdb *redis.Client) gin.HandlerFunc 
 			}
 		}
 
-		// 4. 回源数据库查询校验
 		srv, err := lookup(ctx, nodeID)
 		if err != nil || srv == nil {
 			abortUniProxyUnauthorized(c)
@@ -125,7 +122,6 @@ func UniProxyAuth(lookup UniProxyLookupFunc, rdb *redis.Client) gin.HandlerFunc 
 			return
 		}
 
-		// 5. 鉴权通过：回写 Redis 缓存 60s
 		if rdb != nil {
 			_ = rdb.Set(ctx, cacheKey, srv.NodeKey, 60*time.Second).Err()
 		}

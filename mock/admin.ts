@@ -1303,7 +1303,6 @@ export default [
       if (ids.length === 0 || !body.mode) {
         return { code: 40000, message: '参数校验失败: user_ids/mode 必填', data: null }
       }
-      // 演示:最后一个 ID 记为失败,展示失败明细 UI
       trafficResets.unshift({
         id: trafficResets.length + 1,
         user_id: ids[0],

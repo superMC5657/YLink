@@ -232,7 +232,6 @@ async function onDownloadImage() {
     @update:show="(v: boolean) => emit('update:show', v)"
   >
     <div class="w-full px-1 pb-2 pt-1">
-      <!-- 标题栏 -->
       <div class="mb-1 flex items-center justify-between">
         <h3 class="text-16 font-600 text-[var(--c-text)]">{{ props.title }}</h3>
         <button
@@ -254,7 +253,6 @@ async function onDownloadImage() {
           {{ t('invite.code') }}: {{ props.code }}
         </div>
 
-        <!-- 二维码白块 -->
         <div class="mt-4 flex justify-center">
           <div class="rounded-2xl bg-white p-3">
             <img
@@ -284,7 +282,6 @@ async function onDownloadImage() {
         <p class="mt-3 text-center text-14 opacity-80">{{ t('share.qrTip') }}</p>
       </div>
 
-      <!-- 链接展示 -->
       <div
         class="mt-4 flex items-center gap-2 rounded-xl p-3"
         style="background-color: var(--c-bg-hover)"
@@ -294,7 +291,6 @@ async function onDownloadImage() {
         </span>
       </div>
 
-      <!-- 操作按钮:复制链接 + 下载图片 -->
       <div class="mt-4 flex gap-3">
         <button class="btn-primary h-10 flex-1 text-14" @click="onCopy">
           <AppIcon name="copy" :size="16" />

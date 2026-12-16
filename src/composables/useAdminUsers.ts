@@ -114,7 +114,6 @@ export function useAdminUsers() {
   }
 
   function roleLabel(role: AdminRole): string {
-    // 状态元深模块同源,输出与收敛前逐字一致
     return statusLabel('adminRole', role)
   }
 
@@ -272,7 +271,6 @@ export function useAdminUsers() {
   onMounted(() => void reload())
 
   return {
-    // 状态
     loading,
     list,
     total,
@@ -298,10 +296,8 @@ export function useAdminUsers() {
     mailBody,
     mailSaving,
     exporting,
-    // 工具
     roleLabel,
     allChecked,
-    // 动作
     load,
     reload,
     onSearch,

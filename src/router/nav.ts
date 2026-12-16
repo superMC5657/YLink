@@ -63,7 +63,7 @@ export const MOBILE_TABS: TabItem[] = [
   { name: 'nav.mine', path: '/profile', icon: 'user' },
 ]
 
-/** 管理后台菜单(仅 role=1 可见):独立分组,渲染在用户菜单之后 */
+/** 管理后台菜单(仅 role=1 可见,由 AdminSidebar 独立渲染) */
 export const ADMIN_NAV_GROUPS: NavGroup[] = [
   {
     label: 'nav.groupAdmin',

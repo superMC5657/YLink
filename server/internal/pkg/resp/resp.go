@@ -1,6 +1,4 @@
-// Package resp 是 handler 层的统一 HTTP seam：envelope、分页归一、绑定校验收敛在同一 module 内。
-// handler 只学这一个窄 interface，不再分别引用 validate/errs；映射语义与分页契约保持不变。
-// 用语：module 指内聚单元，interface/seam 指窄契约，adapter 指薄委托。
+// Package resp 是 handler 层的统一 HTTP seam：envelope、分页归一与绑定校验。
 package resp
 
 import (
@@ -70,10 +68,7 @@ func PageOK[T any](c *gin.Context, list []T, total int64, page, pageSize int) {
 	OK(c, Page{List: list, Total: total, Page: page, PageSize: pageSize})
 }
 
-// Bind 解析 JSON 请求体；失败时按 40000 信封直接应答并返回 false。
-// 收敛前每个 handler 重复三行：ShouldBindJSON + Messages 拼接 + FailWithCode；
-// 收敛后 handler 只调这一句，不再单独引用校验 seam。业务码取 errs.ErrParam
-// （40000），与契约文档校验失败段位一致，不再硬编码。
+// Bind 解析 JSON 请求体；校验失败统一按 errs.ErrParam (40000) 返回 false。
 func Bind(c *gin.Context, req any) bool {
 	if err := c.ShouldBindJSON(req); err != nil {
 		FailWithCode(c, errs.ErrParam.Code, "参数校验失败: "+Messages(err))
@@ -85,7 +80,6 @@ func Bind(c *gin.Context, req any) bool {
 var validatorEngine = binding.Validator.Engine().(*validator.Validate)
 
 // Messages 将 binding/validator 错误转换为用户可读文案（无内部细节）。
-// canonical 实现收敛在此 module，validate 包仅为薄 adapter 委托。
 func Messages(err error) string {
 	if err == nil {
 		return ""

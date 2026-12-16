@@ -68,7 +68,7 @@ if [ "${1:-}" = "-stop" ]; then
   exit 0
 fi
 
-# ---------- 2. 检查 Docker 与必需基础设施变量 ----------
+# ---------- 1. 检查 Docker 与必需基础设施变量 ----------
 # 基础设施变量缺失会让 postgres/redis 容器起不来(空密码/空库名),必须显式报错
 say "[1/4] 检查 Docker daemon 与必需环境变量..."
 require_env POSTGRES_USER
@@ -90,7 +90,7 @@ docker info >/dev/null 2>&1 || { echo "错误:Docker daemon 未运行,请先启�
 # shellcheck source=scripts/lib/ensure-image.sh
 source "$ROOT/scripts/lib/ensure-image.sh"
 
-# ---------- 3. 预拉镜像(caddy/postgres/redis 运行镜像 + api/worker 构建基础镜像,避免 compose 构建/up 时直连 Docker Hub 超时) ----------
+# ---------- 2. 预拉镜像(caddy/postgres/redis 运行镜像 + api/worker 构建基础镜像,避免 compose 构建/up 时直连 Docker Hub 超时) ----------
 say "[2/4] 预拉基础设施与构建基础镜像(daoCloud 加速)..."
 ensure_image caddy:2-alpine
 ensure_image postgres:16-alpine
@@ -98,7 +98,7 @@ ensure_image redis:7-alpine
 ensure_image golang:1.26-alpine  # server/Dockerfile build 阶段(与 go.mod go 1.26.1 匹配)
 ensure_image alpine:3.20          # server/Dockerfile 最终阶段
 
-# ---------- 4. 前端构建(产物 dist/,由 Caddy 静态托管) ----------
+# ---------- 3. 前端构建(产物 dist/,由 Caddy 静态托管) ----------
 # 构建产物由 Caddy 同域托管(/api/* 反代 api:8081),必须用相对基址,覆盖 .env.production
 # 里写死的 http://localhost:8081/api/v1(否则 Web 会跨端口直连 8081 触发浏览器 CORS 预检)。
 # MSYS 路径转换:Git Bash(MINGW64)启动 Windows 原生程序 node 时,会把环境变量/参数里的
@@ -110,7 +110,7 @@ say "[3/4] 构建前端(pnpm build → dist/)..."
 (cd "$ROOT" && MSYS2_ENV_CONV_EXCL=VITE_API_BASE_URL MSYS_NO_PATHCONV=1 VITE_API_BASE_URL=/api/v1 pnpm build)
 echo "  构建完成:$ROOT/dist"
 
-# ---------- 5. 生成 dev Caddyfile:localhost 托管 dist(/srv/panel 挂载点),同域反代 /api/* ----------
+# ---------- 4. 生成 dev Caddyfile:localhost 托管 dist(/srv/panel 挂载点),同域反代 /api/* ----------
 cat > "$CADDYFILE" <<'EOF'
 localhost {
 	root * /srv/panel
@@ -128,7 +128,7 @@ localhost {
 }
 EOF
 
-# ---------- 6. 构建镜像 + 启动全部服务 ----------
+# ---------- 5. 构建镜像 + 启动全部服务 ----------
 say "[4/4] 构建 api/worker 镜像并启动全部服务..."
 (cd "$SERVER" && docker compose --env-file "$ENV_FILE" -f docker-compose.yml -f "$OVERRIDE" up -d --build postgres redis api worker caddy)
 

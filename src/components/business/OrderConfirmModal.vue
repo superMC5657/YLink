@@ -56,7 +56,6 @@ const discount = computed(() =>
 )
 const payAmount = computed(() => Math.max(0, +(price.value - discount.value).toFixed(2)))
 
-// 支付方式选择(渠道列表/余额禁用/差额提示)收敛于 PaymentMethodPicker
 const idempotencyKey = ref('')
 
 function reset() {
@@ -185,7 +184,6 @@ async function submit() {
     @update:show="(v: boolean) => emit('update:show', v)"
   >
     <template v-if="props.plan">
-      <!-- 1. 周期 -->
       <div class="mb-2 text-14 font-500 text-[var(--c-text)]">{{ t('plan.period') }}</div>
       <div class="flex flex-wrap gap-2">
         <button
@@ -219,7 +217,6 @@ async function submit() {
         </button>
       </div>
 
-      <!-- 2. 优惠券 -->
       <div class="mt-5 mb-2 text-14 font-500 text-[var(--c-text)]">{{ t('plan.coupon') }}</div>
       <div class="flex gap-2">
         <input
@@ -258,11 +255,9 @@ async function submit() {
         </div>
       </div>
 
-      <!-- 3. 支付方式(渠道来自 config,余额不足禁用并提示差额) -->
       <div class="mt-5 mb-2 text-14 font-500 text-[var(--c-text)]">{{ t('plan.payment') }}</div>
       <PaymentMethodPicker v-model="payMethod" :amount="payAmount" />
 
-      <!-- 4. 费用明细 -->
       <div class="mt-5 rounded-xl p-4" style="background-color: var(--c-bg-hover)">
         <div class="mb-2 text-14 font-500 text-[var(--c-text)]">{{ t('plan.feeDetail') }}</div>
         <div class="flex justify-between text-14">
@@ -279,7 +274,6 @@ async function submit() {
         </div>
       </div>
 
-      <!-- 5. 提交 -->
       <button class="btn-primary mt-5 h-11 w-full text-15" :disabled="submitting" @click="submit">
         <span
           v-if="submitting"
@@ -289,7 +283,6 @@ async function submit() {
       </button>
     </template>
 
-    <!-- 收银台 -->
     <PaymentModal
       v-model:show="showPayment"
       :order="createdOrder"

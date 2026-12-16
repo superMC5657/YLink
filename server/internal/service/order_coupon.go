@@ -14,8 +14,7 @@ import (
 )
 
 // ---- 优惠券域 module：试算 / 可用列表 / 校验与占用释放 ----
-// 计价 scope（plan_ids / valid_periods）解析与优惠计算收敛于本 module，
-// 券×周期×渠道的 N×M 分支不再散落于各调用方。
+// 计价 scope（plan_ids / valid_periods）解析与优惠计算收敛于本 module。
 
 // priceOf 取周期价格；NULL=不支持。trade module 内唯一的周期取价口。
 func (m *orderTradeModule) priceOf(p *model.Plan, period string) *int64 {

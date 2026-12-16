@@ -18,12 +18,7 @@ import (
 	"ylink-backend/internal/repo"
 )
 
-// Order 交易域门面：对上层保持原有窄口，域逻辑收敛于 orderTradeModule。
-//
-// 术语说明：下文用 module 指代按域内聚的实现单元，用 interface/seam 指代
-// module 对外暴露的窄契约，用 adapter 指代对仓储的委托封装。
-// 下单计价/券校验/支付后置/履约收敛于同一 module 的同一 seam，
-// 券 scope 解析与占用释放集中一处，仓储经由 seam 注入。
+// OrderService 交易域门面：下单计价、券校验、支付回调与履约逻辑委托给 orderTradeModule。
 type OrderService struct {
 	db     *gorm.DB
 	rdb    *redis.Client

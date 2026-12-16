@@ -8,7 +8,7 @@
  * persistedstate(同步 StorageLike 接口)与 plugin-store(异步接口)冲突,这里用
  * 「同步 facade + 异步落盘」桥接:
  *   - 启动时 `initStorage()` 预载 plugin-store 全部键到内存 Map(getItem/setItem 同步走内存);
- *   - setItem/removeItem 同步更新内存,再排队异步写回 plugin-store(防抖由插件 autoSave 处理);
+ *   - setItem/removeItem 同步更新内存,经 100ms 防抖合并写回 plugin-store;
  *   - 浏览器分支完全等价 localStorage,行为不变。
  */
 import { isTauri } from './platform'
@@ -148,7 +148,6 @@ export function removeItem(key: string): void {
   rawRemove(PREFIX + key)
 }
 
-/** 主题模式:light / dark / system */
 export type ThemeMode = 'light' | 'dark' | 'system'
 
 export function getThemeMode(): ThemeMode {

@@ -1,5 +1,5 @@
 /**
- * mock 响应信封与分页切片(各 mock 文件共用,收敛前 ok/unauthorized ×6 文件逐字重复)。
+ * mock 响应信封与分页切片(各 mock 文件共用)。
  * vite-plugin-mock 按文件独立编译,本文件只放无状态纯函数,不持模块级数据。
  */
 

@@ -121,7 +121,6 @@ function submitReset() {
 }
 
 // ---- F16 重置记录 ----
-// 列表骨架归 useAdminList(C3 收敛);模板绑定名经解构别名保持不动
 const logUserId = ref<number | null>(null)
 const {
   list: logs,
@@ -157,7 +156,6 @@ void applyLogFilters({ user_id: logUserId.value ?? '' })
     />
 
     <n-tabs v-model:value="activeTab" type="line" animated>
-      <!-- 导入 -->
       <n-tab-pane name="import" :tab="t('adminTrafficImport.tabImport')">
         <div class="card-base overflow-x-auto">
           <div class="mb-3 flex items-center gap-2">
@@ -237,7 +235,6 @@ void applyLogFilters({ user_id: logUserId.value ?? '' })
         </div>
       </n-tab-pane>
 
-      <!-- F16 重置 -->
       <n-tab-pane name="reset" :tab="t('adminTrafficImport.tabReset')">
         <div class="card-base max-w-[560px]">
           <n-form label-placement="top">
@@ -274,7 +271,6 @@ void applyLogFilters({ user_id: logUserId.value ?? '' })
         </div>
       </n-tab-pane>
 
-      <!-- F16 重置记录 -->
       <n-tab-pane name="logs" :tab="t('adminTrafficImport.tabLogs')">
         <div class="card-base overflow-x-auto">
           <div class="mb-3 flex flex-wrap items-center gap-2">
